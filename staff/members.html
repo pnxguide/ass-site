@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Members of ASS 2026/2</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* Staff: everyone on the class list, with their Discord account and studio. View only. */
+:root{
+  --bg:#F3F4F6; --card:#FFFFFF; --fg:#111318; --muted:#5E636E; --rule:#D9DCE2; --accent:#1D4ED8; --tint:#EEF2FF;
+  --ok:#15803D; --ok-tint:#E8F5EC; --err:#C8313A; --err-tint:#FCECEE;
+  --font:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0E12;--card:#171A20;--fg:#ECEDEF;--muted:#9AA0AB;--rule:#2C3038;--accent:#7C9BFF;--tint:#1A2340;
+  --ok:#5BD08A;--ok-tint:#12261A;--err:#FF7B83;--err-tint:#2A1518;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.5 var(--font)}
+main{width:min(1180px,100%);margin:0 auto;padding:32px 16px 64px;display:grid;gap:18px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-family:var(--display);font-optical-sizing:auto;font-size:2rem;line-height:1.1;font-weight:700;letter-spacing:-.015em}
+p{margin:0}
+.muted{color:var(--muted)}
+.me{color:var(--muted);font-size:.9rem;display:flex;gap:12px;align-items:center}
+.me button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+nav.pages{display:flex;gap:6px;flex-wrap:wrap}
+nav.pages a{font-size:.92rem;font-weight:600;border:1px solid var(--rule);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px;text-decoration:none}
+nav.pages a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+nav.pages a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+.bar input{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px 12px;width:min(340px,100%)}
+.bar input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--rule);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 13px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tabs b{font-weight:700;margin-left:6px;opacity:.7}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.book{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(15,17,21,.06),0 8px 24px rgba(15,17,21,.05);overflow:auto;max-height:calc(100vh - 250px)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;background:var(--card);z-index:2;font-size:.82rem;color:var(--muted);font-weight:600}
+tbody th{font-weight:600}
+tbody tr:last-child>*{border-bottom:0}
+td.none{color:var(--muted)}
+.copy{font:inherit;font-variant-numeric:tabular-nums;border:0;background:none;color:var(--fg);padding:2px 6px;margin:-2px -6px;border-radius:6px;cursor:copy}
+.copy:hover{background:var(--tint)}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.copy.done{background:var(--ok-tint);color:var(--ok)}
+.pill{font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px}
+.pill.filed{background:var(--ok-tint);color:var(--ok)}
+.pill.signing{background:var(--tint);color:var(--accent)}
+.empty{background:var(--card);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Members</h1><p class="muted" id="sub">Everyone on the class list, with the Discord account they registered with.</p></div>
+    <p class="me" id="me"></p>
+  </header>
+  <nav class="pages" aria-label="Staff pages"><a href="./">Review papers</a><a href="forms.html">Forms</a><a href="members.html" aria-current="page">Members</a></nav>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search name, Student ID, Discord" aria-label="Search members" autocomplete="off">
+    <div class="tabs" id="tabs" role="group" aria-label="Show"></div>
+  </div>
+  <div id="list"><p class="empty">Loading…</p></div>
+</main>
+<script src="../auth.js?v=65131afeb7"></script>
+<script>
+(async () => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = s => document.querySelector(s);
+  const day = d => d ? new Date(d).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
+
+  await ASSAuth.ready;
+  let me = ASSAuth.get();
+  if (!me) me = await ASSAuth.ask({why: 'Sign in with Discord to see the members.', solid: true, cancel: false});
+  if (!me?.staff) { $('#list').innerHTML = '<p class="empty">This page is for Guide and Nueng only.</p>'; $('.bar').hidden = true; return; }
+  $('#me').innerHTML = `Signed in as ${esc(me.name)} <button type="button" id="out">Sign out</button>`;
+  $('#out').addEventListener('click', () => { ASSAuth.signOut(); location.reload(); });
+
+  let members = [], tab = 'all';
+  const TABS = [['all', 'Everyone', () => true], ['reg', 'Registered', m => m.discordId], ['unreg', 'Not registered', m => !m.discordId],
+    ['nostudio', 'Registered, no studio', m => m.discordId && !m.studio]];
+
+  function render() {
+    const counts = Object.fromEntries(TABS.map(([k, , f]) => [k, members.filter(f).length]));
+    $('#tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${t}<b>${counts[k]}</b></button>`).join('');
+    $('#sub').textContent = `${counts.reg} of ${members.length} students on the class list have registered.`;
+    const q = $('#q').value.trim().toLowerCase();
+    const list = members.filter(TABS.find(([k]) => k === tab)[2])
+      .filter(m => !q || [m.name, m.id, m.discord, m.discordId, m.studio?.name].some(v => String(v || '').toLowerCase().includes(q)));
+    $('#list').innerHTML = list.length ? `<div class="book"><table>
+      <thead><tr><th scope="col">Name</th><th scope="col">Student ID</th><th scope="col">Discord</th><th scope="col">Discord ID</th><th scope="col">Studio</th><th scope="col">Registered</th></tr></thead>
+      <tbody>${list.map(m => `<tr>
+        <th scope="row">${esc(m.name)}</th><td>${esc(m.id)}</td>
+        ${m.discordId ? `<td>@${esc(m.discord)}</td><td><button type="button" class="copy" data-copy="${esc(m.discordId)}" title="Copy Discord ID">${esc(m.discordId)}</button></td>`
+          : '<td class="none" colspan="2">Not registered</td>'}
+        <td>${m.studio ? `${esc(m.studio.name)} ${m.studio.status === 'filed' ? '<span class="pill filed">Registered</span>' : '<span class="pill signing">Signing</span>'}` : m.discordId ? '<span class="muted">None</span>' : ''}</td>
+        <td>${m.registeredAt ? esc(day(m.registeredAt)) : ''}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="empty">Nobody matches.</p>';
+  }
+
+  $('#tabs').addEventListener('click', e => { const t = e.target.closest('[data-tab]')?.dataset.tab; if (t) { tab = t; render(); } });
+  $('#q').addEventListener('input', render);
+  $('#list').addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.classList.add('done'); b.title = 'Copied'; setTimeout(() => { b.classList.remove('done'); b.title = 'Copy Discord ID'; }, 1200); } catch (x) {}
+  });
+
+  const load = async () => { members = (await ASSAuth.api('/admin/members')).members.sort((a, b) => a.name.localeCompare(b.name)); render(); };
+  try { await load(); } catch (e) { $('#list').innerHTML = `<p class="empty">${esc(e.message)}</p>`; }
+  setInterval(() => { if (!document.hidden && document.activeElement !== $('#q')) load().catch(() => {}); }, 60000);
+})();
+</script>
+</body>
+</html>

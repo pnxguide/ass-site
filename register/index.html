@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Register for ASS 2026/2</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* Member registration. Not linked from any page on purpose: staff hand this address to students. */
+:root{
+  --bg:#F3F4F6; --card:#FFFFFF; --fg:#111318; --muted:#5E636E; --rule:#D9DCE2; --accent:#1D4ED8; --tint:#EEF2FF;
+  --font:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0E12;--card:#171A20;--fg:#ECEDEF;--muted:#9AA0AB;--rule:#2C3038;--accent:#7C9BFF;--tint:#1A2340;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C0E12;--card:#171A20;--fg:#ECEDEF;--muted:#9AA0AB;--rule:#2C3038;--accent:#7C9BFF;--tint:#1A2340;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--fg);font:400 1rem/1.5 var(--font)}
+.card{width:min(480px,100%);background:var(--card);border-radius:16px;padding:28px 26px 22px;display:grid;gap:14px;
+  box-shadow:0 24px 60px rgba(15,17,21,.12),0 2px 6px rgba(15,17,21,.06)}
+.card[hidden]{display:none}
+.card img{width:44px;height:44px}
+h1{margin:0;font-family:var(--display);font-optical-sizing:auto;font-size:1.5rem;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.muted{color:var(--muted)}
+.bound{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:.9rem;padding:10px 12px;border-radius:10px;background:var(--tint)}
+.bound b{font-variant-numeric:tabular-nums;letter-spacing:.02em;text-align:right;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+a.go,button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;text-decoration:none}
+a.go{background:var(--accent);color:#fff}
+a.alt{color:var(--accent);font-weight:600;padding:11px 6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) a.go{color:#0F1115}}
+button{background:transparent;color:var(--muted)}
+button:hover{color:var(--fg)}
+.sub{margin:6px 0 0;font-size:1rem;font-weight:700}
+.studio{padding:10px 12px;border-radius:10px;background:var(--tint);display:grid;gap:2px;font-size:.9rem;margin-top:8px}
+.studio p:first-child{display:flex;justify-content:space-between;gap:10px}
+.studio .signing,.studio .rejected{color:var(--muted)} .studio .filed{color:var(--accent);font-weight:600}
+.studio a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="card" id="done" hidden aria-live="polite">
+  <img src="../favicon.svg" alt="">
+  <h1 id="done-h">You're registered</h1>
+  <p class="muted" id="done-why">Your studio can now pick you from the member list when it fills in the Studio Registration Form.</p>
+  <div id="done-rows"></div>
+  <div class="row"><button type="button" id="signout">Sign out</button><a class="go" href="../studios/">Go to Studios</a></div>
+</main>
+<script src="../auth.js?v=65131afeb7"></script>
+<script>
+(async () => {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const row = (k, v) => `<p class="bound"><span>${k}</span><b>${esc(v)}</b></p>`;
+  const done = me => {
+    const card = document.getElementById('done');
+    if (me.staff) {
+      const n = ASSAuth.members().length, of = ASSAuth.total();
+      document.getElementById('done-h').textContent = `Signed in as ${me.name}`;
+      document.getElementById('done-why').textContent = 'Staff do not register. Share this page with students: it is not linked from the website.';
+      document.getElementById('done-rows').innerHTML = row('Registered members', of ? `${n} of ${of}` : `${n}`) + '<div id="studios"><p class="muted">Loading studios…</p></div>';
+      document.querySelector('#done .row').insertAdjacentHTML('beforeend', '<a class="alt" href="../staff/members.html">Members</a><a class="alt" href="../staff/forms.html">Forms</a><a class="go" href="../staff/">Review papers</a>');
+      ASSAuth.api('/studios').then(({studios}) => {
+        const regs = studios.filter(x => x.kind === 'register' && !x.dissolvedAt && !(x.status === 'rejected' && studios.some(y => y.kind === 'register' && y.sentAt > x.sentAt && y.members.some(m => x.members.some(n => n.id === m.id)))));
+        const state = x => x.status === 'filed' ? 'Registered' : x.status === 'rejected' ? 'Returned to revise' : `Waiting for signatures (${x.members.filter(m => m.signed).length} of 3)`;
+        document.getElementById('studios').innerHTML = `<h2 class="sub">Studios (${regs.filter(x => x.status === 'filed').length} registered)</h2>` + (regs.length
+          ? regs.map(x => `<div class="studio"><p><b>${esc(x.name)}</b><span class="${x.status}">${esc(state(x))}</span></p><p class="muted">${x.members.map(m => esc(m.name) + (x.status === 'signing' && !m.signed ? ' (not signed)' : '')).join(', ')}</p>${x.repo ? `<p class="muted"><a href="${esc(x.repo)}" target="_blank" rel="noopener">${esc(x.repo.replace(/^https?:\/\//, ''))}</a></p>` : ''}</div>`).join('')
+          : '<p class="muted">No studio has sent a registration yet.</p>');
+      }, e => { document.getElementById('studios').innerHTML = `<p class="muted">${esc(e.message)}</p>`; });
+    } else {
+      document.getElementById('done-rows').innerHTML = row('Student ID', me.id) + row('Name', me.name) + row('Discord', '@' + me.discord);
+      document.getElementById('done-why').textContent = 'Your studio can now pick you from the member list. When a teammate sends the Studio Registration Form, sign it on your Pinboard.';
+      const studios = document.querySelector('#done .row a.go');
+      studios.className = 'alt';
+      studios.insertAdjacentHTML('afterend', '<a class="go" href="../studio/">Open my Pinboard</a>');
+    }
+    card.hidden = false;
+  };
+  document.getElementById('signout').addEventListener('click', () => { ASSAuth.signOut(); location.reload(); });
+  await ASSAuth.ready;   // the latest from the server
+  const me = ASSAuth.get();   // already signed in (and registered, or staff): show who, never the sign-in card again
+  if (me) return done(me);
+  ASSAuth.ask({why: 'Sign in with Discord, then enter your Student ID. You only do this once.', solid: true, cancel: false})
+    .then(s => s && done(s));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Forms for ASS 2026/2</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* Staff: open and close forms, move due dates, and show a form's QR code on the projector. */
+:root{
+  --bg:#F3F4F6; --card:#FFFFFF; --fg:#111318; --muted:#5E636E; --rule:#D9DCE2; --accent:#1D4ED8; --tint:#EEF2FF;
+  --ok:#15803D; --ok-tint:#E8F5EC; --err:#C8313A; --err-tint:#FCECEE;
+  --font:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0E12;--card:#171A20;--fg:#ECEDEF;--muted:#9AA0AB;--rule:#2C3038;--accent:#7C9BFF;--tint:#1A2340;
+  --ok:#5BD08A;--ok-tint:#12261A;--err:#FF7B83;--err-tint:#2A1518;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.5 var(--font)}
+main{width:min(1040px,100%);margin:0 auto;padding:32px 16px 64px;display:grid;gap:18px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-family:var(--display);font-optical-sizing:auto;font-size:2rem;line-height:1.1;font-weight:700;letter-spacing:-.015em}
+p{margin:0}
+.muted{color:var(--muted)}
+.me{color:var(--muted);font-size:.9rem;display:flex;gap:12px;align-items:center}
+.me button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+nav.pages{display:flex;gap:6px;flex-wrap:wrap}
+nav.pages a{font-size:.92rem;font-weight:600;border:1px solid var(--rule);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px;text-decoration:none}
+nav.pages a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+nav.pages a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{margin:10px 0 0;font-size:1rem;font-weight:700;color:var(--muted)}
+.group{display:grid;gap:10px}
+.form{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(15,17,21,.06),0 8px 24px rgba(15,17,21,.05);padding:16px 18px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:start}
+.form.closed{opacity:.75}
+.t{font-weight:700}
+.t small{font-weight:600;color:var(--muted);margin-left:8px;font-size:.82rem}
+.now{font-size:.82rem;font-weight:700;border-radius:999px;padding:5px 12px;white-space:nowrap;background:var(--tint);color:var(--accent)}
+.now.on{background:var(--ok-tint);color:var(--ok)}
+.now.off{background:var(--err-tint);color:var(--err)}
+.how{font-size:.9rem;color:var(--muted)}
+.ctl{grid-column:1 / -1;display:flex;gap:14px 18px;align-items:flex-end;flex-wrap:wrap}
+.ctl label{display:grid;gap:4px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.seg label{display:block;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:8px 13px;font-size:.9rem;font-weight:600;color:var(--fg)}
+.seg label+label span{border-left:1px solid var(--rule)}
+.seg input:checked+span{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}
+input[type=date],input[type=text]{font:inherit;font-size:.95rem;color:var(--fg);background:transparent;border:1px solid var(--rule);border-radius:10px;padding:7px 10px}
+input[type=text]{width:min(300px,100%)}
+input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button.go,button.ghost,button.warn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:9px 15px;cursor:pointer}
+button.go{background:var(--accent);color:#fff}
+button.warn{background:var(--err);color:#fff}
+button.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--rule)}
+@media (prefers-color-scheme:dark){button.go,button.warn{color:#0F1115}}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.st{font-size:.85rem;min-height:1.3em;color:var(--muted)}
+.st.err{color:var(--err)}
+.empty{background:var(--card);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+/* The QR code, full screen for the projector. Always black on white, so every phone can read it. */
+.qr{position:fixed;inset:0;background:#fff;color:#111318;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:14px;padding:28px 20px;z-index:10}
+.qr[hidden]{display:none}
+.qr h2{margin:0;color:#111318;font-family:var(--display);font-size:clamp(1.6rem,4vw,2.6rem);font-weight:700;text-align:center}
+.qr h2 small{display:block;font-family:var(--font);font-size:clamp(1rem,2vw,1.3rem);font-weight:500;color:#5E636E;margin-top:4px}
+.qr .code{width:min(90vw,calc(100vh - 290px));min-width:160px;aspect-ratio:1;align-self:center}
+.qr .code svg{width:100%;height:100%;display:block}
+.qr .foot{display:grid;gap:10px;justify-items:center;text-align:center}
+.qr .url{font-size:.95rem;color:#5E636E;overflow-wrap:anywhere}
+.qr .warn-line{color:#C8313A;font-weight:600}
+.qr .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.qr button.ghost{color:#111318;box-shadow:inset 0 0 0 1px #D9DCE2}
+@media (max-width:640px){.form{grid-template-columns:1fr}.now{justify-self:start}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Forms</h1><p class="muted">Open or close each form, move its due date, and show its QR code in class.</p></div>
+    <p class="me" id="me"></p>
+  </header>
+  <nav class="pages" aria-label="Staff pages"><a href="./">Review papers</a><a href="forms.html" aria-current="page">Forms</a><a href="members.html">Members</a></nav>
+  <div id="list" class="group"><p class="empty">Loading…</p></div>
+</main>
+
+<div class="qr" id="qr" hidden role="dialog" aria-modal="true" aria-labelledby="qr-h">
+  <h2 id="qr-h"></h2>
+  <div class="code" id="qr-code"></div>
+  <div class="foot">
+    <p class="url" id="qr-url"></p>
+    <p class="warn-line" id="qr-warn" hidden></p>
+    <div class="row"><button type="button" class="ghost" id="qr-new">New code</button><button type="button" class="go" id="qr-close">Close</button></div>
+    <p class="st" id="qr-st" aria-live="polite"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+<script src="../auth.js?v=65131afeb7"></script>
+<script type="module">
+import {PAPERS, short, dueText} from '../papers.js?v=84c2683056';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const today = () => new Date().toISOString().slice(0, 10);
+
+await ASSAuth.ready;
+let me = ASSAuth.get();
+if (!me) me = await ASSAuth.ask({why: 'Sign in with Discord to manage forms.', solid: true, cancel: false});
+if (!me?.staff) { $('#list').innerHTML = '<p class="empty">This page is for Guide and Nueng only.</p>'; throw new Error('staff only'); }
+$('#me').innerHTML = `Signed in as ${esc(me.name)} <button type="button" id="out">Sign out</button>`;
+$('#out').addEventListener('click', () => { ASSAuth.signOut(); location.reload(); });
+
+let forms = {};
+const cfg = no => forms[no] || {state: 'auto'};
+
+/* What "Automatic" means for this paper, and what students see right now. */
+const plan = p => p.qr ? (p.no === 'S-1' ? 'Automatic: students take it from the Studios page, or scan its QR code in class.' : 'Automatic: students scan its QR code in class.')
+  : p.opens ? `Automatic: opens on ${short(p.opens)}.` : 'Automatic: open from the start.';
+function now(p) {
+  const f = cfg(p.no);
+  if (f.state === 'open') return ['on', 'Open on every board'];
+  if (f.state === 'closed') return ['off', 'Closed'];
+  if (p.qr) return ['', p.no === 'S-1' ? 'Studios page and QR code' : 'By QR code'];
+  return !p.opens || p.opens <= today() ? ['on', 'Open on every board'] : ['', `Opens ${short(p.opens)}`];
+}
+const dueOf = p => cfg(p.no).due || p.due;
+const txtOf = p => cfg(p.no).dueTxt || '';
+const autoTxt = p => cfg(p.no).due ? dueText(p, cfg(p.no).due) : p.dueTxt;
+
+const WHEN = p => p.opens || p.due;
+function render() {
+  const groups = [];
+  for (const p of PAPERS.slice().sort((a, b) => WHEN(a).localeCompare(WHEN(b)) || 0)) {
+    const k = WHEN(p), g = groups.find(x => x.k === k);
+    g ? g.list.push(p) : groups.push({k, list: [p]});
+  }
+  $('#list').innerHTML = groups.map(g => `<h2>Handed out ${esc(short(g.k))}</h2>` + g.list.map(p => {
+    const f = cfg(p.no), [cls, txt] = now(p), id = 'f-' + p.no;
+    return `<section class="form${f.state === 'closed' ? ' closed' : ''}" data-no="${esc(p.no)}" aria-labelledby="${id}">
+      <div><p class="t" id="${id}">${esc(p.title)}<small>${esc(p.no)}</small></p><p class="how">For ${esc(p.who.toLowerCase())}. ${esc(plan(p))}</p></div>
+      <span class="now ${cls}">${esc(txt)}</span>
+      <div class="ctl">
+        <div class="seg" role="radiogroup" aria-label="${esc(p.title)} ${esc(p.no)}: who can get it">
+          ${[['auto', 'Automatic'], ['open', 'Open'], ['closed', 'Closed']].map(([v, l]) => `<label><input type="radio" name="st-${esc(p.no)}" value="${v}"${f.state === v ? ' checked' : ''}><span>${l}</span></label>`).join('')}
+        </div>
+        <label>Due<input type="date" data-k="due" value="${esc(dueOf(p))}"></label>
+        <label>What students read<input type="text" data-k="dueTxt" maxlength="80" value="${esc(txtOf(p))}" placeholder="${esc(autoTxt(p))}"></label>
+        <button type="button" class="ghost" data-qr>Show QR code</button>
+        <p class="st" aria-live="polite"></p>
+      </div>
+    </section>`;
+  }).join('')).join('');
+}
+
+async function save(sec, body) {
+  const st = sec.querySelector('.st');
+  st.className = 'st'; st.textContent = 'Saving…';
+  try {
+    forms = (await ASSAuth.api('/admin/forms/' + sec.dataset.no, {method: 'PUT', body: JSON.stringify(body)})).forms;
+    const focus = document.activeElement?.closest('[data-no]') === sec ? (document.activeElement.dataset.k || document.activeElement.value) : null;
+    render();
+    const ns = [...document.querySelectorAll('[data-no]')].find(x => x.dataset.no === sec.dataset.no);
+    ns.querySelector('.st').textContent = 'Saved. Students see it the next time their board loads.';
+    if (focus) (ns.querySelector(`[data-k="${focus}"]`) || ns.querySelector(`input[value="${focus}"]`))?.focus();
+  } catch (e) { st.className = 'st err'; st.textContent = e.message; }
+}
+
+$('#list').addEventListener('change', e => {
+  const sec = e.target.closest('[data-no]'); if (!sec) return;
+  const p = PAPERS.find(x => x.no === sec.dataset.no);
+  if (e.target.type === 'radio') save(sec, {state: e.target.value});
+  else if (e.target.dataset.k === 'due') save(sec, {due: e.target.value && e.target.value !== p.due ? e.target.value : null});
+  else if (e.target.dataset.k === 'dueTxt') save(sec, {dueTxt: e.target.value.trim()});
+});
+$('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.k === 'dueTxt') e.target.blur(); });
+
+/* The QR code: the link students' phones open, with the form's code. */
+let qrNo = null, opener = null;
+async function showQr(no, rotate) {
+  const p = PAPERS.find(x => x.no === no);
+  $('#qr-st').textContent = rotate ? 'Making a new code…' : '';
+  const {code} = await ASSAuth.api(`/admin/forms/${no}/qr`, {method: 'POST', body: JSON.stringify({rotate: !!rotate})});
+  forms = (await ASSAuth.api('/admin/forms')).forms;
+  const url = `${location.origin}/studio/?get=${encodeURIComponent(no)}&k=${encodeURIComponent(code)}`;
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  $('#qr-code').innerHTML = q.createSvgTag({cellSize: 8, margin: 2, scalable: true, alt: `QR code for ${p.title}`});
+  $('#qr-h').innerHTML = `${esc(p.title)}<small>Form ${esc(no)}. Scan with your phone camera, then sign in with Discord.</small>`;
+  $('#qr-url').textContent = url;
+  const closed = cfg(no).state === 'closed';
+  $('#qr-warn').hidden = !closed;
+  $('#qr-warn').textContent = closed ? 'This form is closed, so scanning will not work. Set it to Automatic or Open first.' : '';
+  $('#qr-st').textContent = rotate ? 'New code made. The old QR code no longer works; students who scanned it keep the paper.' : '';
+  qrNo = no;
+  $('#qr').hidden = false; $('#qr-close').focus();
+}
+const hideQr = () => { $('#qr').hidden = true; qrNo = null; render(); opener && [...document.querySelectorAll('[data-no]')].find(x => x.dataset.no === opener)?.querySelector('[data-qr]')?.focus(); };
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('[data-qr]'); if (!b) return;
+  opener = b.closest('[data-no]').dataset.no;
+  showQr(opener).catch(err => { b.closest('[data-no]').querySelector('.st').textContent = err.message; });
+});
+$('#qr-close').addEventListener('click', hideQr);
+$('#qr-new').addEventListener('click', () => {
+  if (!confirm('Make a new code? The QR code students have now stops working. Anyone who already scanned it keeps the paper.')) return;
+  showQr(qrNo, true).catch(err => { $('#qr-st').textContent = err.message; });
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && qrNo) hideQr(); });
+
+try { forms = (await ASSAuth.api('/admin/forms')).forms; render(); }
+catch (e) { $('#list').innerHTML = `<p class="empty">${esc(e.message)}</p>`; }
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Review papers for ASS 2026/2</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* Staff review. Not linked from the public pages: Guide and Nueng open it from the Register page. */
+:root{
+  --bg:#F3F4F6; --card:#FFFFFF; --fg:#111318; --muted:#5E636E; --rule:#D9DCE2; --accent:#1D4ED8; --tint:#EEF2FF;
+  --ok:#15803D; --ok-tint:#E8F5EC; --err:#C8313A; --err-tint:#FCECEE;
+  --font:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0E12;--card:#171A20;--fg:#ECEDEF;--muted:#9AA0AB;--rule:#2C3038;--accent:#7C9BFF;--tint:#1A2340;
+  --ok:#5BD08A;--ok-tint:#12261A;--err:#FF7B83;--err-tint:#2A1518;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.5 var(--font)}
+main{width:min(920px,100%);margin:0 auto;padding:32px 16px 64px;display:grid;gap:18px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-family:var(--display);font-optical-sizing:auto;font-size:2rem;line-height:1.1;font-weight:700;letter-spacing:-.015em}
+.me{color:var(--muted);font-size:.9rem;display:flex;gap:12px;align-items:center}
+.me a,.me button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+p{margin:0}
+.muted{color:var(--muted)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs button{font:inherit;font-size:.92rem;font-weight:600;border:1px solid var(--rule);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px;cursor:pointer}
+nav.tabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+nav.tabs b{font-weight:700;margin-left:6px;opacity:.7}
+nav.pages{display:flex;gap:6px;flex-wrap:wrap}
+nav.pages a{font-size:.92rem;font-weight:600;border:1px solid var(--rule);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px;text-decoration:none}
+nav.pages a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+nav.pages a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.list{display:grid;gap:12px}
+.item{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(15,17,21,.06),0 8px 24px rgba(15,17,21,.05);overflow:hidden}
+.item>summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:14px}
+.t{font-weight:700}
+.t small{font-weight:600;color:var(--muted);margin-left:8px;font-size:.82rem}
+.who{color:var(--muted);font-size:.92rem;grid-column:1}
+.badge{grid-row:1 / span 2;grid-column:2;font-size:.82rem;font-weight:700;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.badge.submitted{background:var(--tint);color:var(--accent)}
+.badge.graded{background:var(--ok-tint);color:var(--ok)}
+.badge.rejected{background:var(--err-tint);color:var(--err)}
+.body{border-top:1px solid var(--rule);padding:16px 18px 18px;display:grid;gap:16px}
+dl{margin:0;display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 16px}
+dt{color:var(--muted);font-size:.9rem}
+dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+dd a{color:var(--accent)}
+.review{border-radius:10px;padding:12px 14px;font-size:.95rem}
+.review.graded{background:var(--ok-tint)} .review.rejected{background:var(--err-tint)}
+.acts{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.acts label{display:grid;gap:4px;font-size:.85rem;font-weight:600;color:var(--muted)}
+select,textarea{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--rule);border-radius:10px;padding:9px 11px}
+textarea{width:100%;min-height:76px;resize:vertical}
+.ret{display:grid;gap:8px;flex:1 1 100%}
+button.go,button.warn,button.ghost{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+button.go{background:var(--accent);color:#fff}
+button.warn{background:var(--err);color:#fff}
+button.ghost{background:transparent;color:var(--muted);text-decoration:underline;padding:10px 4px}
+@media (prefers-color-scheme:dark){button.go,button.warn{color:#0F1115}}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible,nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--err);font-size:.9rem;min-height:1.3em}
+.empty{background:var(--card);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+/* Grades: one row per student, one column per paper */
+.book{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(15,17,21,.06),0 8px 24px rgba(15,17,21,.05);overflow:auto;max-height:calc(100vh - 220px)}
+.book table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
+.book th,.book td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+.book thead th{position:sticky;top:0;background:var(--card);z-index:2;font-size:.82rem;color:var(--muted);font-weight:600;vertical-align:bottom}
+.book thead th b{display:block;color:var(--fg);font-size:.92rem}
+.book tbody th{position:sticky;left:0;background:var(--card);z-index:1;font-weight:600}
+.book thead th:first-child{left:0;z-index:3}
+.book tbody th small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.book tbody tr:last-child>*{border-bottom:0}
+.book td.studio{color:var(--muted);white-space:normal;min-width:120px;max-width:220px}
+body.wide main{width:min(1180px,100%)}
+.book td.c{text-align:center}
+.book thead th.c{text-align:center}
+.cell{font:inherit;border:0;background:none;padding:3px 10px;border-radius:999px;cursor:pointer;font-weight:700}
+.cell.graded{background:var(--ok-tint);color:var(--ok)}
+.cell.submitted{background:var(--tint);color:var(--accent);font-weight:600}
+.cell.rejected{background:var(--err-tint);color:var(--err);font-weight:600}
+.cell:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.book .none{color:var(--rule)}
+.booknote{color:var(--muted);font-size:.88rem}
+@media (max-width:560px){dl{grid-template-columns:1fr;gap:2px}dt{margin-top:8px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Review papers</h1><p class="muted" id="sub">Grade a paper, or return it with a note so the student can fix it.</p></div>
+    <p class="me" id="me"></p>
+  </header>
+  <nav class="pages" aria-label="Staff pages"><a href="./" aria-current="page">Review papers</a><a href="forms.html">Forms</a><a href="members.html">Members</a></nav>
+  <nav class="tabs" id="tabs" aria-label="Filter papers"></nav>
+  <div class="list" id="list"><p class="empty">Loading…</p></div>
+</main>
+<script src="../auth.js?v=65131afeb7"></script>
+<script>
+(async () => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const day = d => d ? new Date(d).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
+  const yes = v => v ? 'Yes' : 'No';
+  const link = u => { const v = String(u || '').trim(); if (!v) return ''; const href = /^https?:\/\//i.test(v) ? v : 'https://' + v; return /^https?:\/\/[^\s"<>]+$/i.test(href) ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v.replace(/^https?:\/\//i, ''))}</a>` : esc(v); };
+  const $ = s => document.querySelector(s);
+
+  await ASSAuth.ready;
+  let me = ASSAuth.get();
+  if (!me) me = await ASSAuth.ask({why: 'Sign in with Discord to review papers.', solid: true, cancel: false});
+  if (!me?.staff) { $('#list').innerHTML = '<p class="empty">This page is for Guide and Nueng only.</p>'; $('#tabs').hidden = true; return; }
+  $('#me').innerHTML = `Signed in as ${esc(me.name)} <button type="button" id="out">Sign out</button>`;
+  $('#out').addEventListener('click', () => { ASSAuth.signOut(); location.reload(); });
+
+  let items = [], grades = [], students = [], tab = 'todo';
+  const open = new Set();
+  const TABS = [['todo', 'To review', x => x.state === 'submitted'], ['rejected', 'Returned', x => x.state === 'rejected'], ['graded', 'Graded', x => x.state === 'graded'], ['all', 'All', () => true]];
+  const BADGE = {submitted: 'To review', graded: 'Graded', rejected: 'Returned'};
+
+  /* What each kind of paper says, in reading order. */
+  function fields(x) {
+    const d = x.data || {};
+    if (x.kind === 'register') return [
+      ['Studio name', esc(d.name)],
+      ...x.members.map(m => [m.role, `${esc(m.name)} <span class="muted">${esc(m.id)}</span>`]),
+      ['Agreed to the Course Standard', yes(d.agreeStd)], ['Everyone has agent access', yes(d.agreeAgent)],
+      ['Document ID', `${esc(x.hash)} <span class="muted">(3 of 3 signed)</span>`]];
+    if (x.kind === 'dissolve') return [
+      ['Studio', esc(d.studio?.name)], ['Members', x.members.map(m => esc(m.name)).join(', ')], ['Reason', esc(d.reason)], ['Document ID', esc(x.hash)]];
+    if (x.no === 'W-1') return [
+      ['Studio', esc(d.studio?.name)], ['Members', x.members.map(m => esc(m.name)).join(', ')], ['Idea', esc(d.idea)], ['GitHub repository', link(d.repo)], ['Invited Guide and Nueng', yes(d.invited)], ['Public website', link(d.site)]];
+    return Object.entries(d).map(([k, v]) => [esc(k), esc(typeof v === 'object' ? JSON.stringify(v) : v)]);
+  }
+
+  function reviewBox(x) {
+    const r = x.review; if (!r) return '';
+    if (r.status === 'graded') return `<p class="review graded">Graded <b>${esc(r.grade)}</b> by ${esc(r.by || 'staff')}, ${esc(day(r.at))}.</p>`;
+    return `<p class="review rejected">Returned by ${esc(r.by || 'staff')}, ${esc(day(r.at))}: ${esc(r.note)}${x.superseded ? '<br><span class="muted">The studio has since sent a new version.</span>' : ''}</p>`;
+  }
+
+  function actions(x) {
+    if (x.state === 'submitted') return `
+      ${x.gradable ? `<label>Grade<select data-grade>${grades.map(g => `<option>${g}</option>`).join('')}</select></label><button type="button" class="go" data-act="grade">Grade</button>` : ''}
+      <div class="ret"><label>Return with a note${x.members.length > 1 ? ' (all three members see it)' : ''}<textarea data-note placeholder="Say what to fix, for example: Pick the right member for each role."></textarea></label>
+      <div><button type="button" class="warn" data-act="reject">Return to ${x.members.length > 1 ? 'the studio' : 'the student'}</button></div></div>`;
+    if (x.state === 'rejected' && x.superseded) return '';
+    return `<button type="button" class="ghost" data-act="undo">Undo this review</button>`;
+  }
+
+  /* Grades: every student on the class list, with the latest version of each paper they are on.
+     A studio form counts for all three members. Click a cell to open that paper. */
+  const ORDER = no => (no[0] === 'W' ? 0 : no[0] === 'S' ? 1 : 2) * 100 + Number(no.split('-')[1] || 0);
+  const NAMES = {W: 'Workshop', S: 'Studio Registration'};
+  function gradebook() {
+    const cols = [...new Set(items.filter(x => x.gradable).map(x => x.no))].sort((a, b) => ORDER(a) - ORDER(b));
+    if (!cols.includes('S-1')) cols.unshift('S-1');
+    if (!cols.includes('W-1')) cols.unshift('W-1');
+    const latest = (id, no) => items.filter(x => x.no === no && x.members.some(m => m.id === id) && !x.superseded).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
+    const studioOf = id => {
+      const r = items.filter(x => x.kind === 'register' && !x.superseded && x.members.some(m => m.id === id)).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
+      return r ? esc(r.who) + (r.state === 'rejected' ? ' <span class="muted">(returned)</span>' : '') : '';
+    };
+    const graded = no => items.filter(x => x.no === no && x.state === 'graded' && !x.superseded).reduce((n, x) => n + x.members.length, 0);
+    const cell = (x) => !x ? '<span class="none" aria-label="Not submitted">&ndash;</span>'
+      : `<button type="button" class="cell ${x.state}" data-open="${esc(x.key)}" title="Open this paper">${x.state === 'graded' ? esc(x.review.grade) : x.state === 'rejected' ? 'Returned' : 'To review'}</button>`;
+    const rows = students.slice().sort((a, b) => a.name.localeCompare(b.name));
+    return `<p class="booknote">${rows.length} students. A studio form's grade counts for all three members. Click a grade to open the paper.</p>
+      <div class="book"><table>
+        <thead><tr><th scope="col">Student</th><th scope="col">Studio</th>${cols.map(no => `<th scope="col" class="c"><b>${esc(no)}</b>${esc(NAMES[no[0]] || '')}<br>${graded(no)} graded</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(st => `<tr><th scope="row">${esc(st.name)}<small>${esc(st.id)}${st.registered ? '' : ', not registered'}</small></th>
+          <td class="studio">${studioOf(st.id)}</td>${cols.map(no => `<td class="c">${cell(latest(st.id, no))}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+
+  function render() {
+    const counts = Object.fromEntries(TABS.map(([k, , f]) => [k, items.filter(f).length]));
+    $('#tabs').innerHTML = TABS.map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${t}<b>${counts[k]}</b></button>`).join('')
+      + `<button type="button" data-tab="grades" aria-pressed="${tab === 'grades'}">Grades table</button>`;
+    document.body.classList.toggle('wide', tab === 'grades');
+    if (tab === 'grades') { $('#list').innerHTML = gradebook(); return; }
+    const list = items.filter(TABS.find(([k]) => k === tab)[2]);
+    $('#list').innerHTML = list.length ? list.map(x => `
+      <details class="item" data-key="${esc(x.key)}"${open.has(x.key) ? ' open' : ''}>
+        <summary><span class="t">${esc(x.title)}<small>${esc(x.no)}</small></span><span class="badge ${x.state}">${BADGE[x.state]}${x.state === 'graded' ? ' ' + esc(x.review.grade) : ''}</span>
+          <span class="who">${esc(x.who)}${x.kind === 'register' || x.kind === 'dissolve' || x.kind === 'work' ? ': ' + x.members.map(m => esc(m.name)).join(', ') : ''}. Submitted ${esc(day(x.at))}</span></summary>
+        <div class="body"><dl>${fields(x).map(([k, v]) => `<dt>${k}</dt><dd>${v || '<span class="muted">Empty</span>'}</dd>`).join('')}</dl>
+          ${reviewBox(x)}<div class="acts">${actions(x)}</div><p class="err" aria-live="polite"></p></div>
+      </details>`).join('')
+      : `<p class="empty">${tab === 'todo' ? 'Nothing to review right now.' : 'Nothing here yet.'}</p>`;
+  }
+
+  const load = async () => { const r = await ASSAuth.api('/review'); items = r.items; grades = r.grades; students = r.students || []; render(); };
+
+  $('#tabs').addEventListener('click', e => { const t = e.target.closest('[data-tab]')?.dataset.tab; if (t) { tab = t; render(); } });
+  $('#list').addEventListener('toggle', e => { const k = e.target.dataset?.key; if (k) e.target.open ? open.add(k) : open.delete(k); }, true);
+  $('#list').addEventListener('click', e => {
+    const k = e.target.closest('[data-open]')?.dataset.open; if (!k) return;
+    tab = 'all'; open.add(k); render();
+    const el = [...document.querySelectorAll('.item')].find(x => x.dataset.key === k);
+    el?.scrollIntoView({block: 'start', behavior: 'smooth'}); el?.querySelector('summary').focus({preventScroll: true});
+  });
+  $('#list').addEventListener('click', async e => {
+    const btn = e.target.closest('[data-act]'); if (!btn || tab === 'grades') return;
+    const card = btn.closest('.item'), key = card.dataset.key, action = btn.dataset.act, err = card.querySelector('.err');
+    const body = {key, action, grade: card.querySelector('[data-grade]')?.value, note: card.querySelector('[data-note]')?.value};
+    if (action === 'reject' && !body.note.trim()) { err.textContent = 'Write a note first, so the student knows what to fix.'; card.querySelector('[data-note]').focus(); return; }
+    card.querySelectorAll('button').forEach(b => b.disabled = true); err.textContent = '';
+    try { const r = await ASSAuth.api('/review', {method: 'POST', body: JSON.stringify(body)}); items = r.items; students = r.students || students; open.delete(key); render(); }
+    catch (x) { err.textContent = x.message; card.querySelectorAll('button').forEach(b => b.disabled = false); }
+  });
+
+  try { await load(); } catch (e) { $('#list').innerHTML = `<p class="empty">${esc(e.message)}</p>`; }
+  // New submissions arrive while you work: check every 30 seconds, unless you are writing a note.
+  setInterval(() => { if (!document.hidden && !document.activeElement?.matches('textarea, select')) load().catch(() => {}); }, 30000);
+})();
+</script>
+</body>
+</html>
